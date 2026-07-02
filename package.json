@@ -1,0 +1,67 @@
+{
+	"name": "@crazygl/hero-window-lens",
+	"version": "0.1.1",
+	"description": "Window Lens — A draggable OS-style window is a sharp 'lens' over an image or video: crisp inside the window, processed outside — pixelate, blur, black-&-white dither, ASCII, or none. Use a separate custom image for the… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"keywords": [
+		"window",
+		"macos",
+		"windows",
+		"retro",
+		"pixelate",
+		"ascii",
+		"dither",
+		"video",
+		"interactive",
+		"webgl",
+		"window-lens",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"frontend",
+		"component",
+		"canvas",
+		"three"
+	],
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/window-lens",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-window-lens.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-window-lens/issues"
+	}
+}

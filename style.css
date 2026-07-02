@@ -1,0 +1,74 @@
+/* Window Lens — scoped. */
+crazygl-hero[data-crazygl="window-lens"] .wl-root { position: absolute; inset: 0; overflow: hidden; }
+crazygl-hero[data-crazygl="window-lens"] .wl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+crazygl-hero[data-crazygl="window-lens"] .wl-window {
+	position: absolute; display: flex; flex-direction: column; overflow: hidden;
+	box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22), 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+crazygl-hero[data-crazygl="window-lens"] .wl-titlebar {
+	flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+	height: 30px; padding: 0 10px; user-select: none; touch-action: none; cursor: grab;
+}
+crazygl-hero[data-crazygl="window-lens"] .wl-titlebar:active { cursor: grabbing; }
+crazygl-hero[data-crazygl="window-lens"] .wl-static .wl-titlebar,
+crazygl-hero[data-crazygl="window-lens"] .wl-static .wl-titlebar:active { cursor: default; }
+crazygl-hero[data-crazygl="window-lens"] .wl-title { font: 600 13px ui-sans-serif, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+crazygl-hero[data-crazygl="window-lens"] .wl-controls { display: flex; align-items: center; gap: 7px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-spacer { flex: 1; }
+/* Windows: title takes the slack so the control group sits flush right, buttons adjacent */
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp .wl-title,
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 .wl-title { flex: 1 1 auto; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp .wl-controls { gap: 2px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 .wl-controls { gap: 2px; }
+/* CSS-drawn button glyphs (crisp, OS-accurate) */
+crazygl-hero[data-crazygl="window-lens"] .wl-bar { width: 9px; height: 2px; background: currentColor; margin-top: 5px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-box { width: 9px; height: 8px; border: 1.5px solid currentColor; box-sizing: border-box; }
+crazygl-hero[data-crazygl="window-lens"] .wl-cross { position: relative; width: 10px; height: 10px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-cross::before,
+crazygl-hero[data-crazygl="window-lens"] .wl-cross::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 1.6px; background: currentColor; }
+crazygl-hero[data-crazygl="window-lens"] .wl-cross::before { transform: rotate(45deg); }
+crazygl-hero[data-crazygl="window-lens"] .wl-cross::after { transform: rotate(-45deg); }
+crazygl-hero[data-crazygl="window-lens"] .wl-content { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+crazygl-hero[data-crazygl="window-lens"] .wl-lens { position: absolute; left: 0; top: 0; object-fit: cover; pointer-events: none; }
+
+/* ── Classic Mac (System/Platinum) ───────────────────────────── */
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old { border: 1px solid #000; border-radius: 6px; background: #fff; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-titlebar {
+	background:
+		repeating-linear-gradient(#000 0 1px, #fff 1px 3px) center / 100% 12px no-repeat;
+	border-bottom: 1px solid #000; position: relative;
+}
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-title { background: #fff; padding: 0 10px; font-weight: 600; color: #000; z-index: 1; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-controls { background: #fff; padding: 0 4px; z-index: 1; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-btn { width: 12px; height: 12px; border: 1px solid #000; border-radius: 50%; background: #fff; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-close { background: #000; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-content { border-top: 1px solid #000; }
+/* round the lens layer's bottom corners to the window radius — the lens has a CSS
+   transform, which can bleed past the window's overflow clip, letting the
+   processed background show at the rounded corners */
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-old .wl-content { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+
+/* ── Modern Mac (Aqua/Big Sur) ───────────────────────────────── */
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new { border-radius: 12px; background: #e8e8ea; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-content { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-titlebar { height: 36px; background: linear-gradient(#f6f6f7, #e7e7ea); }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-title { color: #444; font-weight: 600; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-dot { width: 12px; height: 12px; border-radius: 50%; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-red { background: #ff5f57; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-amber { background: #febc2e; }
+crazygl-hero[data-crazygl="window-lens"] .wl-mac-new .wl-green { background: #28c840; }
+
+/* ── Windows XP (Luna) ───────────────────────────────────────── */
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp { border-radius: 8px 8px 0 0; background: #ece9d8; border: 1px solid #0831d9; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp .wl-titlebar { height: 30px; background: linear-gradient(#0058ee, #3f8cf3 8%, #2f7bea 40%, #1e63d8 88%, #0855dd); border-radius: 7px 7px 0 0; padding-right: 4px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp .wl-title { color: #fff; font-weight: 700; text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4); padding-left: 4px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp .wl-sq { width: 22px; height: 21px; display: grid; place-items: center; color: #fff; font: 700 12px system-ui; border: 1px solid #ffffff88; border-radius: 3px; background: linear-gradient(#3f8cf3, #1e63d8); }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-xp .wl-x { background: linear-gradient(#f08f6b, #c14d28); }
+
+/* ── Windows 95 ──────────────────────────────────────────────── */
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 { background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 .wl-titlebar { height: 24px; margin: 2px; background: linear-gradient(90deg, #000080, #1084d0); }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 .wl-title { color: #fff; font-weight: 700; padding-left: 2px; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 .wl-sq { width: 18px; height: 16px; display: grid; place-items: center; color: #000; font: 700 11px system-ui; background: #c0c0c0; border: 2px solid; border-color: #fff #000 #000 #fff; }
+crazygl-hero[data-crazygl="window-lens"] .wl-win-95 .wl-content { margin: 0 2px 2px; border: 2px solid; border-color: #000 #fff #fff #000; }

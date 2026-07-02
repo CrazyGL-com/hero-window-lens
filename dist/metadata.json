@@ -1,0 +1,249 @@
+{
+	"name": "Window Lens",
+	"slug": "window-lens",
+	"version": 1,
+	"description": "A draggable OS-style window is a sharp 'lens' over an image or video: crisp inside the window, processed outside \u2014 pixelate, blur, black-&-white dither, ASCII, or none. Use a separate custom image for the processed outside region, and pick any of four chrome styles (classic Mac, modern Mac, Windows XP, Windows 95).",
+	"dependencies": [],
+	"authorName": "@ybouane",
+	"authorUrl": "https://x.com/ybouane",
+	"tags": [
+		"window",
+		"macos",
+		"windows",
+		"retro",
+		"pixelate",
+		"ascii",
+		"dither",
+		"video",
+		"interactive",
+		"webgl"
+	],
+	"category": "Interactive",
+	"featured": true,
+	"poster": "/images/heroes/window-lens.png",
+	"install": {
+		"package": "@crazygl/hero-window-lens"
+	},
+	"config": {
+		"managedWidth": true,
+		"innerWidth": 1200,
+		"managedHeight": true,
+		"defaultHeight": 760,
+		"styleInheritance": "none",
+		"usesCanvas": true,
+		"usesWebGL": true,
+		"usesThree": false,
+		"pointerTracking": true,
+		"resizeTracking": true,
+		"scrollTracking": false,
+		"supportsImages": true,
+		"supportsTransparency": false,
+		"interactive": true,
+		"supportsFontCustomization": false,
+		"interactivityModes": [
+			"pointer",
+			"none"
+		],
+		"interactivity": "pointer"
+	},
+	"customizer": {
+		"sections": [
+			{
+				"label": "Source",
+				"fields": [
+					{
+						"id": "image",
+						"label": "Image or video",
+						"type": "media",
+						"default": "https://crazygl.com/samples/hands.avif",
+						"description": "Image or video (MP4/WebM) \u2014 shown sharp inside the window and processed outside it."
+					},
+					{
+						"id": "useOuterImage",
+						"label": "Custom outside image",
+						"type": "toggle",
+						"default": false,
+						"description": "Use a separate image for the processed region outside the window."
+					},
+					{
+						"id": "outerImage",
+						"label": "Outside image",
+						"type": "media",
+						"default": "https://crazygl.com/samples/hands-nobg.avif",
+						"description": "Shown (and processed) everywhere outside the window.",
+						"showWhen": {
+							"useOuterImage": true
+						}
+					}
+				]
+			},
+			{
+				"label": "Outside effect",
+				"fields": [
+					{
+						"id": "effect",
+						"label": "Effect",
+						"type": "select",
+						"default": "pixelate",
+						"options": [
+							{
+								"label": "Pixelate",
+								"value": "pixelate"
+							},
+							{
+								"label": "Blur",
+								"value": "blur"
+							},
+							{
+								"label": "B&W dither",
+								"value": "dither"
+							},
+							{
+								"label": "ASCII",
+								"value": "ascii"
+							},
+							{
+								"label": "None",
+								"value": "none"
+							}
+						]
+					},
+					{
+						"id": "cellSize",
+						"label": "Cell size",
+						"type": "slider",
+						"default": 9,
+						"min": 3,
+						"max": 48,
+						"step": 1,
+						"unit": "px",
+						"description": "Block / dot / glyph size for pixelate, dither and ASCII.",
+						"showWhen": {
+							"effect": "pixelate"
+						}
+					},
+					{
+						"id": "blurAmount",
+						"label": "Blur amount",
+						"type": "slider",
+						"default": 7,
+						"min": 1,
+						"max": 60,
+						"step": 1,
+						"unit": "px",
+						"showWhen": {
+							"effect": "blur"
+						}
+					},
+					{
+						"id": "ditherFg",
+						"label": "Dither ink",
+						"type": "color",
+						"default": "#101216",
+						"showWhen": {
+							"effect": "dither"
+						}
+					},
+					{
+						"id": "ditherBg",
+						"label": "Dither paper",
+						"type": "color",
+						"default": "#f4f1ea",
+						"showWhen": {
+							"effect": "dither"
+						}
+					},
+					{
+						"id": "asciiChars",
+						"label": "ASCII ramp",
+						"type": "text",
+						"default": "@%#*+=-:. ",
+						"showWhen": {
+							"effect": "ascii"
+						},
+						"description": "Characters from darkest to brightest."
+					},
+					{
+						"id": "asciiFg",
+						"label": "ASCII ink",
+						"type": "color",
+						"default": "#10141c",
+						"showWhen": {
+							"effect": "ascii"
+						}
+					},
+					{
+						"id": "asciiBg",
+						"label": "ASCII paper",
+						"type": "color",
+						"default": "#f4f1ea",
+						"showWhen": {
+							"effect": "ascii"
+						}
+					}
+				]
+			},
+			{
+				"label": "Window",
+				"fields": [
+					{
+						"id": "windowType",
+						"label": "Chrome style",
+						"type": "select",
+						"default": "mac-old",
+						"options": [
+							{
+								"label": "Classic Mac",
+								"value": "mac-old"
+							},
+							{
+								"label": "Modern Mac",
+								"value": "mac-new"
+							},
+							{
+								"label": "Windows XP",
+								"value": "win-xp"
+							},
+							{
+								"label": "Windows 95",
+								"value": "win-95"
+							}
+						]
+					},
+					{
+						"id": "windowTitle",
+						"label": "Title",
+						"type": "text",
+						"default": "my window"
+					},
+					{
+						"id": "windowWidth",
+						"label": "Window width",
+						"type": "slider",
+						"default": 46,
+						"min": 25,
+						"max": 96,
+						"step": 1,
+						"unit": "%"
+					},
+					{
+						"id": "windowAspect",
+						"label": "Window aspect",
+						"type": "slider",
+						"default": 0.68,
+						"min": 0.3,
+						"max": 1.4,
+						"step": 0.02,
+						"description": "Window height as a fraction of its width."
+					},
+					{
+						"id": "draggable",
+						"label": "Draggable",
+						"type": "toggle",
+						"default": true
+					}
+				]
+			}
+		]
+	}
+}
